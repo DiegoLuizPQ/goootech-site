@@ -1,0 +1,38 @@
+{
+  "animal": "Lobo-guará",
+  "slug": "lobo-guara",
+  "files": {
+    "logo_light": "animais/lobo-guara/logo/lobo-guara-logo-light-full.png",
+    "logo_dark": "animais/lobo-guara/logo/lobo-guara-logo-dark-full.png",
+    "symbol_light": "animais/lobo-guara/symbol/lobo-guara-symbol-light-transparent.png",
+    "symbol_dark": "animais/lobo-guara/symbol/lobo-guara-symbol-dark-transparent.png",
+    "favicon_light": "animais/lobo-guara/favicon/favicon.ico",
+    "favicon_dark": "animais/lobo-guara/favicon/favicon-dark.ico",
+    "app_icon_light": "animais/lobo-guara/app-icons/lobo-guara-app-icon-light-512x512.png",
+    "app_icon_dark": "animais/lobo-guara/app-icons/lobo-guara-app-icon-dark-512x512.png"
+  },
+  "colors": {
+    "primary": "#F97316",
+    "primary_dark": "#C2410C",
+    "accent": "#FF8A1F",
+    "text_light": "#202020",
+    "text_dark": "#FFFFFF",
+    "bg_light": "#FFFFFF",
+    "bg_dark": "#121212",
+    "neutral": "#D9D9D9",
+    "brown": "#3A2A1F"
+  },
+  "light_mode_usage": {
+    "background": "bg_light",
+    "main_text": "text_light",
+    "primary_action": "primary",
+    "logo": "logo_light"
+  },
+  "dark_mode_usage": {
+    "background": "bg_dark",
+    "main_text": "text_dark",
+    "primary_action": "primary",
+    "logo": "logo_dark"
+  },
+  "notes": "Laranja como assinatura do lobo-guará; preto/carvão e branco criam a versão dark em alto contraste."
+}

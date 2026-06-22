@@ -1,0 +1,37 @@
+{
+  "animal": "Boto-cor-de-rosa",
+  "slug": "boto-cor-de-rosa",
+  "files": {
+    "logo_light": "animais/boto-cor-de-rosa/logo/boto-cor-de-rosa-logo-light-full.png",
+    "logo_dark": "animais/boto-cor-de-rosa/logo/boto-cor-de-rosa-logo-dark-full.png",
+    "symbol_light": "animais/boto-cor-de-rosa/symbol/boto-cor-de-rosa-symbol-light-transparent.png",
+    "symbol_dark": "animais/boto-cor-de-rosa/symbol/boto-cor-de-rosa-symbol-dark-transparent.png",
+    "favicon_light": "animais/boto-cor-de-rosa/favicon/favicon.ico",
+    "favicon_dark": "animais/boto-cor-de-rosa/favicon/favicon-dark.ico",
+    "app_icon_light": "animais/boto-cor-de-rosa/app-icons/boto-cor-de-rosa-app-icon-light-512x512.png",
+    "app_icon_dark": "animais/boto-cor-de-rosa/app-icons/boto-cor-de-rosa-app-icon-dark-512x512.png"
+  },
+  "colors": {
+    "primary": "#EC388A",
+    "primary_dark": "#C61A6E",
+    "accent": "#FFBBD8",
+    "text_light": "#071D49",
+    "text_dark": "#FFFFFF",
+    "bg_light": "#FFFFFF",
+    "bg_dark": "#0D0F14",
+    "neutral": "#F8F0F4"
+  },
+  "light_mode_usage": {
+    "background": "bg_light",
+    "main_text": "text_light",
+    "primary_action": "primary",
+    "logo": "logo_light"
+  },
+  "dark_mode_usage": {
+    "background": "bg_dark",
+    "main_text": "text_dark",
+    "primary_action": "primary",
+    "logo": "logo_dark"
+  },
+  "notes": "Rosa é a identidade central; azul marinho serve para texto e contraste em interfaces claras."
+}

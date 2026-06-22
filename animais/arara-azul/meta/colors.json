@@ -1,0 +1,37 @@
+{
+  "animal": "Arara-azul",
+  "slug": "arara-azul",
+  "files": {
+    "logo_light": "animais/arara-azul/logo/arara-azul-logo-light-full.png",
+    "logo_dark": "animais/arara-azul/logo/arara-azul-logo-dark-full.png",
+    "symbol_light": "animais/arara-azul/symbol/arara-azul-symbol-light-transparent.png",
+    "symbol_dark": "animais/arara-azul/symbol/arara-azul-symbol-dark-transparent.png",
+    "favicon_light": "animais/arara-azul/favicon/favicon.ico",
+    "favicon_dark": "animais/arara-azul/favicon/favicon-dark.ico",
+    "app_icon_light": "animais/arara-azul/app-icons/arara-azul-app-icon-light-512x512.png",
+    "app_icon_dark": "animais/arara-azul/app-icons/arara-azul-app-icon-dark-512x512.png"
+  },
+  "colors": {
+    "primary": "#005BFF",
+    "primary_dark": "#0A1230",
+    "accent": "#0081FF",
+    "text_light": "#0A1230",
+    "text_dark": "#FFFFFF",
+    "bg_light": "#FFFFFF",
+    "bg_dark": "#0D0F14",
+    "neutral": "#F2F4F7"
+  },
+  "light_mode_usage": {
+    "background": "bg_light",
+    "main_text": "text_light",
+    "primary_action": "primary",
+    "logo": "logo_light"
+  },
+  "dark_mode_usage": {
+    "background": "bg_dark",
+    "main_text": "text_dark",
+    "primary_action": "primary",
+    "logo": "logo_dark"
+  },
+  "notes": "Azul dominante; no modo escuro a palavra “gooo” fica branca e “tech” mantém azul forte."
+}

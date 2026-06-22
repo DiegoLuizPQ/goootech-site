@@ -1,0 +1,37 @@
+{
+  "animal": "Jacaré-do-pantanal",
+  "slug": "jacare-do-pantanal",
+  "files": {
+    "logo_light": "animais/jacare-do-pantanal/logo/jacare-do-pantanal-logo-light-full.png",
+    "logo_dark": "animais/jacare-do-pantanal/logo/jacare-do-pantanal-logo-dark-full.png",
+    "symbol_light": "animais/jacare-do-pantanal/symbol/jacare-do-pantanal-symbol-light-transparent.png",
+    "symbol_dark": "animais/jacare-do-pantanal/symbol/jacare-do-pantanal-symbol-dark-transparent.png",
+    "favicon_light": "animais/jacare-do-pantanal/favicon/favicon.ico",
+    "favicon_dark": "animais/jacare-do-pantanal/favicon/favicon-dark.ico",
+    "app_icon_light": "animais/jacare-do-pantanal/app-icons/jacare-do-pantanal-app-icon-light-512x512.png",
+    "app_icon_dark": "animais/jacare-do-pantanal/app-icons/jacare-do-pantanal-app-icon-dark-512x512.png"
+  },
+  "colors": {
+    "primary": "#6BAF1F",
+    "primary_dark": "#1E5C5A",
+    "accent": "#8BC34A",
+    "text_light": "#202428",
+    "text_dark": "#FFFFFF",
+    "bg_light": "#FFFFFF",
+    "bg_dark": "#0D0F12",
+    "neutral": "#EAF4E0"
+  },
+  "light_mode_usage": {
+    "background": "bg_light",
+    "main_text": "text_light",
+    "primary_action": "primary",
+    "logo": "logo_light"
+  },
+  "dark_mode_usage": {
+    "background": "bg_dark",
+    "main_text": "text_dark",
+    "primary_action": "primary",
+    "logo": "logo_dark"
+  },
+  "notes": "Verde vivo para destaque e verde escuro para estrutura; no modo escuro, branco e verde destacam os circuitos."
+}

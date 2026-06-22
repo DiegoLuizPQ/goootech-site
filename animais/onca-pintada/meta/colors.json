@@ -1,0 +1,37 @@
+{
+  "animal": "Onça-pintada",
+  "slug": "onca-pintada",
+  "files": {
+    "logo_light": "animais/onca-pintada/logo/onca-pintada-logo-light-full.png",
+    "logo_dark": "animais/onca-pintada/logo/onca-pintada-logo-dark-full.png",
+    "symbol_light": "animais/onca-pintada/symbol/onca-pintada-symbol-light-transparent.png",
+    "symbol_dark": "animais/onca-pintada/symbol/onca-pintada-symbol-dark-transparent.png",
+    "favicon_light": "animais/onca-pintada/favicon/favicon.ico",
+    "favicon_dark": "animais/onca-pintada/favicon/favicon-dark.ico",
+    "app_icon_light": "animais/onca-pintada/app-icons/onca-pintada-app-icon-light-512x512.png",
+    "app_icon_dark": "animais/onca-pintada/app-icons/onca-pintada-app-icon-dark-512x512.png"
+  },
+  "colors": {
+    "primary": "#E0A814",
+    "primary_dark": "#C78F00",
+    "accent": "#D6A100",
+    "text_light": "#0B0B0E",
+    "text_dark": "#FFFFFF",
+    "bg_light": "#FFFFFF",
+    "bg_dark": "#0B0B0E",
+    "neutral": "#F2F2F2"
+  },
+  "light_mode_usage": {
+    "background": "bg_light",
+    "main_text": "text_light",
+    "primary_action": "primary",
+    "logo": "logo_light"
+  },
+  "dark_mode_usage": {
+    "background": "bg_dark",
+    "main_text": "text_dark",
+    "primary_action": "primary",
+    "logo": "logo_dark"
+  },
+  "notes": "Dourado para circuitos, olhos e palavra “tech”; preto/branco garantem contraste e lembram as manchas da onça."
+}

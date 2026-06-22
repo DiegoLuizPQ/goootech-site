@@ -1,0 +1,37 @@
+{
+  "animal": "Capivara",
+  "slug": "capivara",
+  "files": {
+    "logo_light": "animais/capivara/logo/capivara-logo-light-full.png",
+    "logo_dark": "animais/capivara/logo/capivara-logo-dark-full.png",
+    "symbol_light": "animais/capivara/symbol/capivara-symbol-light-transparent.png",
+    "symbol_dark": "animais/capivara/symbol/capivara-symbol-dark-transparent.png",
+    "favicon_light": "animais/capivara/favicon/favicon.ico",
+    "favicon_dark": "animais/capivara/favicon/favicon-dark.ico",
+    "app_icon_light": "animais/capivara/app-icons/capivara-app-icon-light-512x512.png",
+    "app_icon_dark": "animais/capivara/app-icons/capivara-app-icon-dark-512x512.png"
+  },
+  "colors": {
+    "primary": "#B9824E",
+    "primary_dark": "#8B5E34",
+    "accent": "#DCAF88",
+    "text_light": "#153052",
+    "text_dark": "#FFFFFF",
+    "bg_light": "#FFFFFF",
+    "bg_dark": "#0F0F12",
+    "neutral": "#F5EFE7"
+  },
+  "light_mode_usage": {
+    "background": "bg_light",
+    "main_text": "text_light",
+    "primary_action": "primary",
+    "logo": "logo_light"
+  },
+  "dark_mode_usage": {
+    "background": "bg_dark",
+    "main_text": "text_dark",
+    "primary_action": "primary",
+    "logo": "logo_dark"
+  },
+  "notes": "Tons terrosos e calmos; azul escuro equilibra a leitura do texto no modo claro."
+}

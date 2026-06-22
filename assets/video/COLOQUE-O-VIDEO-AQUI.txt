@@ -1,0 +1,2 @@
+Coloque nesta pasta o arquivo video-bg.mp4
+Caminho esperado pelo site: assets/video/video-bg.mp4

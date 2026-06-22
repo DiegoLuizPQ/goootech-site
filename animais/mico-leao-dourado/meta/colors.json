@@ -1,0 +1,37 @@
+{
+  "animal": "Mico-leão-dourado",
+  "slug": "mico-leao-dourado",
+  "files": {
+    "logo_light": "animais/mico-leao-dourado/logo/mico-leao-dourado-logo-light-full.png",
+    "logo_dark": "animais/mico-leao-dourado/logo/mico-leao-dourado-logo-dark-full.png",
+    "symbol_light": "animais/mico-leao-dourado/symbol/mico-leao-dourado-symbol-light-transparent.png",
+    "symbol_dark": "animais/mico-leao-dourado/symbol/mico-leao-dourado-symbol-dark-transparent.png",
+    "favicon_light": "animais/mico-leao-dourado/favicon/favicon.ico",
+    "favicon_dark": "animais/mico-leao-dourado/favicon/favicon-dark.ico",
+    "app_icon_light": "animais/mico-leao-dourado/app-icons/mico-leao-dourado-app-icon-light-512x512.png",
+    "app_icon_dark": "animais/mico-leao-dourado/app-icons/mico-leao-dourado-app-icon-dark-512x512.png"
+  },
+  "colors": {
+    "primary": "#F39C00",
+    "primary_dark": "#C77900",
+    "accent": "#F6B21A",
+    "text_light": "#0C1324",
+    "text_dark": "#FFFFFF",
+    "bg_light": "#FFFFFF",
+    "bg_dark": "#0F1115",
+    "neutral": "#E5E7EB"
+  },
+  "light_mode_usage": {
+    "background": "bg_light",
+    "main_text": "text_light",
+    "primary_action": "primary",
+    "logo": "logo_light"
+  },
+  "dark_mode_usage": {
+    "background": "bg_dark",
+    "main_text": "text_dark",
+    "primary_action": "primary",
+    "logo": "logo_dark"
+  },
+  "notes": "Dourado como cor principal; no modo escuro, o animal fica predominantemente branco/preto com detalhes dourados."
+}

@@ -1,0 +1,37 @@
+{
+  "animal": "Tamanduá-bandeira",
+  "slug": "tamandua-bandeira",
+  "files": {
+    "logo_light": "animais/tamandua-bandeira/logo/tamandua-bandeira-logo-light-full.png",
+    "logo_dark": "animais/tamandua-bandeira/logo/tamandua-bandeira-logo-dark-full.png",
+    "symbol_light": "animais/tamandua-bandeira/symbol/tamandua-bandeira-symbol-light-transparent.png",
+    "symbol_dark": "animais/tamandua-bandeira/symbol/tamandua-bandeira-symbol-dark-transparent.png",
+    "favicon_light": "animais/tamandua-bandeira/favicon/favicon.ico",
+    "favicon_dark": "animais/tamandua-bandeira/favicon/favicon-dark.ico",
+    "app_icon_light": "animais/tamandua-bandeira/app-icons/tamandua-bandeira-app-icon-light-512x512.png",
+    "app_icon_dark": "animais/tamandua-bandeira/app-icons/tamandua-bandeira-app-icon-dark-512x512.png"
+  },
+  "colors": {
+    "primary": "#3B82F6",
+    "primary_dark": "#1D4ED8",
+    "accent": "#60A5FA",
+    "text_light": "#111827",
+    "text_dark": "#FFFFFF",
+    "bg_light": "#FFFFFF",
+    "bg_dark": "#0F1115",
+    "neutral": "#B0B6BE"
+  },
+  "light_mode_usage": {
+    "background": "bg_light",
+    "main_text": "text_light",
+    "primary_action": "primary",
+    "logo": "logo_light"
+  },
+  "dark_mode_usage": {
+    "background": "bg_dark",
+    "main_text": "text_dark",
+    "primary_action": "primary",
+    "logo": "logo_dark"
+  },
+  "notes": "Azul como destaque tecnológico; preto, branco e cinzas mantêm a silhueta limpa do tamanduá."
+}

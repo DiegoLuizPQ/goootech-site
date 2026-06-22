@@ -1,0 +1,38 @@
+{
+  "animal": "Tucano",
+  "slug": "tucano",
+  "files": {
+    "logo_light": "animais/tucano/logo/tucano-logo-light-full.png",
+    "logo_dark": "animais/tucano/logo/tucano-logo-dark-full.png",
+    "symbol_light": "animais/tucano/symbol/tucano-symbol-light-transparent.png",
+    "symbol_dark": "animais/tucano/symbol/tucano-symbol-dark-transparent.png",
+    "favicon_light": "animais/tucano/favicon/favicon.ico",
+    "favicon_dark": "animais/tucano/favicon/favicon-dark.ico",
+    "app_icon_light": "animais/tucano/app-icons/tucano-app-icon-light-512x512.png",
+    "app_icon_dark": "animais/tucano/app-icons/tucano-app-icon-dark-512x512.png"
+  },
+  "colors": {
+    "primary": "#0070FF",
+    "primary_dark": "#004EB5",
+    "accent": "#FF7A00",
+    "accent_2": "#FFC107",
+    "text_light": "#0D0F12",
+    "text_dark": "#FFFFFF",
+    "bg_light": "#FFFFFF",
+    "bg_dark": "#0D0F12",
+    "neutral": "#F2F4F7"
+  },
+  "light_mode_usage": {
+    "background": "bg_light",
+    "main_text": "text_light",
+    "primary_action": "primary",
+    "logo": "logo_light"
+  },
+  "dark_mode_usage": {
+    "background": "bg_dark",
+    "main_text": "text_dark",
+    "primary_action": "primary",
+    "logo": "logo_dark"
+  },
+  "notes": "Azul para tecnologia e detalhes; laranja/amarelo no bico como assinatura visual do tucano."
+}

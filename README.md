@@ -1,6 +1,6 @@
 # Goootech Landing Page
 
-Landing page estática para a Goootech, com vídeo de fundo no topo, tema dinâmico por animal e modo claro/escuro.
+Landing page estática para a Goootech, com vídeo de fundo no topo, tema dinâmico por animall e modo claro/escuro.
 
 Slogan usado no hero:
 

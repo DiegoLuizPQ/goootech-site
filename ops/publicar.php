@@ -7,6 +7,7 @@ export HOME=/home/goootech GIT_TERMINAL_PROMPT=0 GIT_NO_REPLACE_OBJECTS=1
 export GIT_SSH_COMMAND='ssh -o BatchMode=yes -o StrictHostKeyChecking=yes'
 repo=goootech-site
 branch=feature/portal-goootech
+candidate=f7dd57aa1af5e273cbab7b19de8973f17b16418e
 base=663aa8f0d3e68d7593cd1ef9f518cd1ae4cbcf9a
 root=$HOME/web/goootech.net/public_html
 domain=goootech.net
@@ -32,7 +33,7 @@ old=$(git rev-parse HEAD)
 previous=$(git branch --show-current)
 echo "INÍCIO | $repo | $old | ${previous:-destacado}"
 [[ $old == "$base" || $old == "$target" ]] || fail "HEAD diferente da base prevista."
-[[ $(git rev-parse "$target^") == "$base" && $(git rev-parse "refs/remotes/origin/$branch") == "$target" ]] || fail "Destino divergente."
+[[ $(git rev-parse "$target^") == "$candidate" && $(git rev-parse "$candidate^") == "$base" && $(git rev-parse "refs/remotes/origin/$branch") == "$target" ]] || fail "Destino divergente."
 git diff --check "$base" "$target"
 stage=$(mktemp -d "$HOME/.publish-$repo.XXXXXXXX")
 active=0
@@ -72,16 +73,17 @@ php8.3 -l "$stage/index.php"
 activate
 for attempt in 1 2 3 4; do
     https "/?v=$target"
-    if grep -Fq 'https://casaplanejada.goootech.net/' "$stage/body" && grep -Fq 'https://quati.goootech.net/entrar' "$stage/body"; then break; fi
+    if cmp -s "$stage/body" "$stage/index.php"; then break; fi
     sleep 3
 done
 grep -Fq 'https://casaplanejada.goootech.net/' "$stage/body"
 grep -Fq 'https://quati.goootech.net/entrar' "$stage/body"
 for asset in css/styles.css js/app.js js/goootech-themes.js casa.webp logo.svg; do
-    https "/assets/$asset?v=2.0.0"
+    https "/assets/$asset?v=2.0.1"
     cmp "$stage/body" "assets/$asset"
 done
 https /
+cmp "$stage/body" "$stage/index.php"
 grep -Fq 'https://quati.goootech.net/entrar' "$stage/body"
 clean
 [[ $(git rev-parse HEAD) == "$target" ]] || fail "HEAD mudou durante a verificação."

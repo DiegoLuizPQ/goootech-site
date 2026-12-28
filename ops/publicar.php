@@ -6,9 +6,8 @@ umask 077
 export HOME=/home/goootech GIT_TERMINAL_PROMPT=0 GIT_NO_REPLACE_OBJECTS=1
 export GIT_SSH_COMMAND='ssh -o BatchMode=yes -o StrictHostKeyChecking=yes'
 repo=goootech-site
-branch=feature/portal-goootech
-candidate=f7dd57aa1af5e273cbab7b19de8973f17b16418e
-base=663aa8f0d3e68d7593cd1ef9f518cd1ae4cbcf9a
+branch=feature/abertura-fauna-brasileira
+base=4595a08dfa0beaea93e5de5516461e727b26d66c
 root=$HOME/web/goootech.net/public_html
 domain=goootech.net
 target=${1:?Informe o commit aprovado}
@@ -33,7 +32,7 @@ old=$(git rev-parse HEAD)
 previous=$(git branch --show-current)
 echo "INÍCIO | $repo | $old | ${previous:-destacado}"
 [[ $old == "$base" || $old == "$target" ]] || fail "HEAD diferente da base prevista."
-[[ $(git rev-parse "$target^") == "$candidate" && $(git rev-parse "$candidate^") == "$base" && $(git rev-parse "refs/remotes/origin/$branch") == "$target" ]] || fail "Destino divergente."
+[[ $(git rev-parse "$target^") == "$base" && $(git rev-parse "refs/remotes/origin/$branch") == "$target" ]] || fail "Destino divergente."
 git diff --check "$base" "$target"
 stage=$(mktemp -d "$HOME/.publish-$repo.XXXXXXXX")
 active=0
@@ -70,18 +69,37 @@ https(){
 }
 git show "$target:index.php" > "$stage/index.php"
 php8.3 -l "$stage/index.php"
+grep -Fq 'class="intro"' "$stage/index.php"
+grep -Fq 'Rever abertura' "$stage/index.php"
+grep -Fq 'app.js?v=2.1.0' "$stage/index.php"
+animals=(arara-azul boto-cor-de-rosa capivara jacare-do-pantanal lobo-guara mico-leao-dourado onca-pintada tamandua-bandeira tatu-bola tucano)
+marks=()
+for animal in "${animals[@]}"; do
+    for theme in light dark; do
+        file="marcas/$animal-$theme.webp"
+        git cat-file -e "$target:assets/$file"
+        git cat-file -e "$target:animais/$animal/site-ready/$theme/favicon.ico"
+        git cat-file -e "$target:animais/$animal/site-ready/$theme/apple-touch-icon.png"
+        marks+=("$file")
+    done
+done
 activate
 for attempt in 1 2 3 4; do
     https "/?v=$target"
     if cmp -s "$stage/body" "$stage/index.php"; then break; fi
     sleep 3
 done
+cmp "$stage/body" "$stage/index.php"
 grep -Fq 'https://casaplanejada.goootech.net/' "$stage/body"
 grep -Fq 'https://quati.goootech.net/entrar' "$stage/body"
-for asset in css/styles.css js/app.js js/goootech-themes.js casa.webp logo.svg; do
-    https "/assets/$asset?v=2.0.1"
+for asset in css/styles.css js/app.js js/goootech-themes.js casa.webp logo.svg "${marks[@]}"; do
+    case "$asset" in
+        *.css|*.js) https "/assets/$asset?v=2.1.0" ;;
+        *) https "/assets/$asset" ;;
+    esac
     cmp "$stage/body" "assets/$asset"
 done
+echo "OK | 10 animais e 20 logos WebP conferidas por HTTPS"
 https /
 cmp "$stage/body" "$stage/index.php"
 grep -Fq 'https://quati.goootech.net/entrar' "$stage/body"

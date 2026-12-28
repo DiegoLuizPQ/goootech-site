@@ -19,13 +19,25 @@
   }
 
   // A visita acompanha a sessão da aba, inclusive no retorno do login.
-  const visit = read('sessionStorage', key);
+  const seenKey = 'goootech-intro-seen';
+  // Em modo privado, mantenha a escolha na entrada de histórico se possível.
+  function session(name) {
+    return read('sessionStorage', name) ?? history.state?.[name];
+  }
+  function remember(name, value) {
+    if (!write('sessionStorage', name, value)) {
+      try { history.replaceState({...history.state, [name]:value}, ''); } catch {}
+    }
+  }
+  const visit = session(key);
   const current = themes.find(t => t.slug === visit);
   const last = read('localStorage', 'goootech-last-animal');
   const pool = themes.filter(t => t.slug !== last);
   const animal = current || pool[Math.floor(Math.random() * pool.length)] || themes[0];
-  const first = !current && write('sessionStorage', key, animal.slug);
-  if (!current) write('localStorage', 'goootech-last-animal', animal.slug);
+  if (!current) {
+    remember(key, animal.slug);
+    write('localStorage', 'goootech-last-animal', animal.slug);
+  }
   let mode = read('localStorage', 'goootech-mode');
   const palette = animal.colors;
   root.dataset.goootechAnimal = animal.slug;
@@ -79,38 +91,94 @@
     };
     logo.src = src;
   }
-  const canPlay = () => !reduced.matches && typeof intro.showModal === 'function';
+  const canPlay = () => !reduced.matches && typeof intro.showModal === 'function' &&
+    getComputedStyle(intro).getPropertyValue('--intro-ready').trim() === '1';
+  let pending = !session(seenKey) && !reduced.matches;
+  let attempt = 0;
   let timer;
+  let previousFocus;
+
+  function seen() {
+    pending = false;
+    remember(seenKey, '1');
+  }
   function close() {
+    attempt++;
     clearTimeout(timer);
+    intro.classList.remove('playing');
     if (intro.open) intro.close();
     intro.hidden = true;
+    if (previousFocus?.isConnected && document.activeElement === document.body) {
+      previousFocus.focus({preventScroll:true});
+    }
+    previousFocus = null;
   }
-  function play() {
-    if (!canPlay() || intro.open || document.hidden) return;
-    mark.src = logo.src;
-    intro.style.setProperty('--symbol', 'url("'+mark.src+'")');
-    intro.hidden = false;
-    timer = setTimeout(close, 2050);
-    intro.showModal();
-    // Não esperar pelo download se a rede estiver lenta.
-    setTimeout(() => { if (!mark.naturalWidth) close(); }, 530);
+  function skip() {
+    if (!intro.open) return;
+    seen();
+    close();
   }
-  find('.skip').addEventListener('click', close);
-  replay.addEventListener('click', play);
-  intro.addEventListener('cancel', close);
-  mark.addEventListener('error', close);
-  intro.addEventListener('animationend', e => {
-    if (e.animationName === 'exitIntro') close();
+  async function play() {
+    if (document.hidden || intro.open || !canPlay()) return;
+    const id = ++attempt;
+    pending = false;
+    try {
+      previousFocus = document.activeElement;
+      intro.hidden = false;
+      intro.showModal();
+      // A espera da imagem e a duração da cena são independentes.
+      timer = setTimeout(close, 4000);
+      mark.src = logo.src;
+      intro.style.setProperty('--symbol', 'url("'+mark.src+'")');
+      if (mark.decode) await mark.decode();
+      else if (!mark.complete) await new Promise((resolve,reject) => {
+        mark.onload = resolve;
+        mark.onerror = reject;
+      });
+      if (id !== attempt) return;
+      if (!mark.naturalWidth || !canPlay()) return close();
+      if (document.hidden) return suspend();
+      clearTimeout(timer);
+      timer = setTimeout(close, 4300);
+      intro.classList.add('playing');
+    } catch {
+      if (id === attempt) close();
+    }
+  }
+  function startWhenVisible() {
+    if (pending && !document.hidden && !session(seenKey)) play();
+  }
+  function suspend() {
+    if (!intro.open) return;
+    pending = !session(seenKey);
+    close();
+  }
+  intro.addEventListener('click', skip);
+  intro.addEventListener('cancel', event => {
+    event.preventDefault();
+    skip();
   });
-  window.addEventListener('pagehide', close);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) close(); });
+  replay.addEventListener('click', play);
+  intro.addEventListener('animationend', event => {
+    if (!intro.open || document.hidden || !intro.classList.contains('playing')) return;
+    // O sorteio por si só não comprova que a marca apareceu.
+    if (event.animationName === 'wordIn') seen();
+    if (event.animationName === 'exitIntro') {
+      seen();
+      close();
+    }
+  });
+  window.addEventListener('pagehide', suspend);
+  window.addEventListener('pageshow', startWhenVisible);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) suspend();
+    else startWhenVisible();
+  });
   reduced.addEventListener('change', () => {
+    pending = false;
     close();
     replay.hidden = !canPlay() || logo.hidden;
   });
-  const welcome = first && canPlay() && !location.hash &&
-    (performance.getEntriesByType('navigation')[0]?.type ?? 'navigate') === 'navigate';
   logo.onload = () => {
     logo.hidden = false;
     replay.hidden = !canPlay();
@@ -122,9 +190,13 @@
     apply(mode === 'dark');
   });
   system.addEventListener('change', () => {
-    if (!mode) { close(); apply(system.matches); }
+    if (!mode) {
+      suspend();
+      apply(system.matches);
+      startWhenVisible();
+    }
   });
   apply(mode ? mode === 'dark' : system.matches);
   button.hidden = false;
-  if (welcome && performance.now() < 950 && document.activeElement === document.body && !scrollY) play();
+  startWhenVisible();
 })();

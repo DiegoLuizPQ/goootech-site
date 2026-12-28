@@ -8,14 +8,15 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" data-goootech-favicon>
   <link rel="apple-touch-icon" data-touch-icon>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=2.1.0">
-  <script defer src="/assets/js/goootech-themes.js?v=2.1.0"></script>
-  <script defer src="/assets/js/app.js?v=2.1.0"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=2.2.0">
+  <script defer src="/assets/js/goootech-themes.js?v=2.2.0"></script>
+  <script defer src="/assets/js/app.js?v=2.2.0"></script>
 </head>
 <body>
   <dialog class="intro" aria-label="Abertura da Goootech" hidden>
     <div class="stage" aria-hidden="true">
       <div class="halo"></div>
+      <div class="orbit"></div>
       <svg class="trails" viewBox="0 0 1200 520" fill="none">
         <g>
             <path pathLength="1" d="M0 157H172L222 207H342L370 235H408"/>
@@ -30,7 +31,10 @@
             <circle cx="413" cy="235" r="5"/><circle cx="387" cy="293" r="5"/><circle cx="431" cy="364" r="5"/>
         </g>
       </svg>
-      <div class="reveal"><img alt="" data-intro-logo></div>
+      <div class="reveal">
+        <img alt="" data-intro-logo fetchpriority="high">
+        <div class="wordmark"></div>
+      </div>
     </div>
     <button class="skip" type="button" autofocus>Pular <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 9 7-9 7ZM18 5v14"/></svg></button>
   </dialog>
@@ -61,7 +65,7 @@
     </section>
   </main>
   <footer class="wrap">
-    <small>© Goootech <span>2.1.0</span></small>
+    <small>© Goootech <span>2.2.0</span></small>
     <div class="signature" hidden>
       <span class="swatches" aria-hidden="true"></span>
       <span data-animal></span>

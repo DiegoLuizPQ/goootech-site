@@ -61,59 +61,135 @@ footer small span { margin-left:6px }
 .replay:hover { text-decoration:underline; text-underline-offset:4px }
 .replay svg { width:17px }
 
-/* O pulso sai dos circuitos, contorna a marca e se dissolve na página. */
+/* A divisão passa pelo espaço transparente entre o animal e o nome.
+   A mesma imagem local é usada nas duas camadas, sem redesenhar a marca. */
 .intro {
+  --intro-ready:1;
+  --cut:74.7%;
+  --size:min(71vw,57vh,575px);
+  --size:min(71vw,57dvh,575px);
   position:fixed; inset:0; margin:0; border:0; padding:0;
   width:100%; max-width:none; height:100%; max-height:none; overflow:hidden;
-  color:var(--ink); background:radial-gradient(ellipse closest-side,var(--paper) 25%,var(--tint) 74%,var(--soft) 160%);
-  --unit:min(115vw,156vh,1480px);
+  color:var(--ink); background:radial-gradient(ellipse,var(--paper) 28%,var(--tint) 65%,var(--soft));
+  cursor:pointer; isolation:isolate; overscroll-behavior:contain; touch-action:manipulation;
 }
+[data-goootech-animal="boto-cor-de-rosa"] .intro { --cut:75.5% }
+[data-goootech-animal="capivara"] .intro { --cut:71% }
+[data-goootech-animal="jacare-do-pantanal"] .intro { --cut:72.8% }
+[data-goootech-animal="mico-leao-dourado"] .intro { --cut:72% }
+[data-goootech-animal="onca-pintada"] .intro { --cut:77% }
+[data-goootech-animal="tamandua-bandeira"] .intro { --cut:65.8% }
+[data-goootech-animal="tatu-bola"] .intro { --cut:72% }
+[data-goootech-animal="tucano"] .intro { --cut:70% }
 .intro::backdrop { background:transparent }
-.intro[open] { animation:exitIntro .32s 1.46s ease-in both }
-.stage { position:absolute; inset:0; display:grid; place-items:center }
-.stage > * { position:absolute; width:var(--unit); height:auto }
-.stage .halo {
-  width:calc(var(--unit)*.32); aspect-ratio:1; border-radius:50%;
-  border:1px solid var(--primary); box-shadow:0 0 50px var(--soft),inset 0 0 50px var(--soft);
-  animation:ripple 1.4s .22s cubic-bezier(.2,.62,.29,1) both;
+.intro::before,.intro::after {
+  content:""; position:absolute; inset:-20%; pointer-events:none;
 }
-.halo::before,.halo::after { content:""; position:absolute; inset:-5%; border:1px solid var(--primary); border-radius:50%; opacity:.45 }
-.halo::after { inset:-21%; opacity:.23 }
-.trails { stroke:var(--primary); stroke-width:1.8; mask-image:linear-gradient(90deg,transparent,black 17% 83%,transparent); animation:traces 1.45s ease-out both }
-.trails path { stroke-dasharray:1; animation:connect .65s cubic-bezier(.24,.55,.25,1) both }
-.trails circle { fill:var(--accent); animation:signal .7s .34s ease both }
-.stage .reveal { width:calc(var(--unit)*.205); animation:arrive 1.48s cubic-bezier(.16,.85,.25,1) both }
-.reveal img { width:100%; display:block }
-.trails circle { filter:drop-shadow(0 0 4px var(--accent)) }
-.reveal::after {
+.intro::before {
+  background:radial-gradient(ellipse at 7% 18%,var(--primary) 0%,transparent 47%),
+             radial-gradient(ellipse at 96% 90%,var(--accent),transparent 45%);
+  opacity:.4;
+}
+.intro::after {
+  background:radial-gradient(circle,var(--paper) 12%,transparent 66%);
+}
+.intro.playing { animation:exitIntro .62s 3.18s cubic-bezier(.5,0,.8,.7) both }
+.playing::before { animation:lightField 3.8s ease-out both }
+.stage {
+  position:absolute; inset:0; z-index:1; display:grid; place-items:center;
+  visibility:hidden; pointer-events:none;
+}
+.playing .stage { visibility:visible; animation:depart .62s 3.18s ease-in both }
+.stage > * { position:absolute; height:auto }
+.halo,.orbit {
+  width:calc(var(--size)*1.34); aspect-ratio:1; border-radius:50%;
+}
+.halo {
+  border:1px solid var(--primary);
+  box-shadow:0 0 60px var(--soft),inset 0 0 60px var(--soft);
+}
+.playing .halo { animation:ripple 3.45s cubic-bezier(.13,.63,.3,1) both }
+.halo::before,.halo::after {
+  content:""; position:absolute; inset:-4%; border:1px solid var(--primary);
+  border-radius:50%; opacity:.52;
+}
+.halo::after { inset:-24%; opacity:.26 }
+.orbit {
+  background:conic-gradient(transparent 7%,var(--primary) 20%,transparent 20.5%,
+    transparent 54%,var(--accent) 73%,transparent 74%);
+  mask:radial-gradient(closest-side,transparent 99%,black 99.5%);
+}
+.playing .orbit { animation:revolve 3.18s cubic-bezier(.19,.67,.37,1) both }
+.trails {
+  width:max(105vw,calc(var(--size)*3.65)); stroke:var(--primary); stroke-width:1.15;
+  mask-image:linear-gradient(90deg,transparent,black 22% 78%,transparent);
+}
+.playing .trails { animation:traces 3.3s ease-out both }
+.playing .trails path {
+  stroke-dasharray:1; animation:connect 1.38s cubic-bezier(.19,.68,.24,1) both;
+}
+.trails circle { fill:var(--accent); filter:drop-shadow(0 0 5px var(--primary)) }
+.playing .trails circle { animation:signal 1.8s .6s ease both }
+.reveal { width:var(--size) }
+.reveal img {
+  display:block; width:100%; clip-path:inset(0 0 calc(100% - var(--cut)));
+  transform-origin:50% 36%;
+}
+.wordmark {
+  position:absolute; inset:0; background:var(--symbol) center / 100% 100% no-repeat;
+  clip-path:inset(var(--cut) 0 0);
+}
+.playing .reveal img { animation:animalIn 3.18s both }
+.playing .wordmark { animation:wordIn .89s 1.28s cubic-bezier(.14,.72,.26,1) both }
+.playing .reveal::after {
   content:""; position:absolute; inset:0;
-  mask:var(--symbol) center / contain no-repeat;
-  background:linear-gradient(105deg,transparent 39%,white 50%,transparent 61%);
-  background-size:340% 100%; animation:sweep .78s .52s ease-in-out both;
+  mask:var(--symbol) center / 100% 100% no-repeat;
+  background:linear-gradient(108deg,transparent 40%,white 50%,transparent 60%);
+  background-size:340% 100%; animation:sweep .92s 2.02s ease-in-out both;
 }
 .skip {
-  position:absolute; top:max(24px,env(safe-area-inset-top)); right:5%;
+  z-index:2; position:absolute; bottom:max(24px,env(safe-area-inset-bottom)); right:5%;
   min-height:44px; gap:8px; padding:8px 18px; border:1px solid var(--rule);
   border-radius:99px; color:var(--action); background:var(--paper); font-size:.92rem; font-weight:650;
 }
 .skip:focus-visible { outline:2px solid var(--action); outline-offset:2px }
 .skip svg { width:16px }
-@keyframes connect { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
-@keyframes traces { 0%,100% { opacity:0 } 32%,54% { opacity:.8 } }
-@keyframes signal { from { opacity:0 } 35%,100% { opacity:1 } }
-@keyframes ripple { from { transform:scale(.28); opacity:0 } 30% { opacity:.62 } to { transform:scale(1.46); opacity:0 } }
-@keyframes arrive {
-  0%,12% { opacity:0; transform:scale(.72); clip-path:inset(0 50% round 12%) }
-  48% { opacity:1; clip-path:inset(0); transform:scale(.97) }
-  100% { opacity:1; clip-path:inset(0); transform:scale(1.025) }
+@keyframes lightField {
+  0% { opacity:.86; transform:scale(.82) rotate(-9deg) }
+  46% { opacity:.44; transform:scale(1.02) rotate(8deg) }
+  100% { opacity:.28; transform:scale(1.12) rotate(18deg) }
 }
-@keyframes sweep { from { background-position:100% 0; opacity:0 } 48% { opacity:.62 } to { background-position:0 0; opacity:0 } }
+@keyframes connect { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+@keyframes traces { 0%,100% { opacity:0 } 32% { opacity:.72 } 78% { opacity:.26 } }
+@keyframes signal { from { opacity:0 } 24%,100% { opacity:1 } }
+@keyframes ripple {
+  from { transform:scale(.22); opacity:0 }
+  32% { opacity:.7 }
+  to { transform:scale(1.46); opacity:0 }
+}
+@keyframes revolve {
+  from { transform:scale(.52) rotate(-170deg); opacity:0 }
+  34% { opacity:.86 }
+  to { transform:scale(1.15) rotate(160deg); opacity:0 }
+}
+@keyframes animalIn {
+  0% { transform:translateY(14%) scale(.44); opacity:0 }
+  5% { transform:translateY(14%) scale(.57); opacity:0; animation-timing-function:cubic-bezier(.15,.8,.24,1) }
+  29% { transform:translateY(14%) scale(1.31); opacity:1; animation-timing-function:ease-in-out }
+  61%,100% { transform:none; opacity:1 }
+}
+@keyframes wordIn {
+  0% { opacity:0; transform:translateY(30%); clip-path:inset(var(--cut) 47% 0) }
+  100% { opacity:1; transform:none; clip-path:inset(var(--cut) 0 0) }
+}
+@keyframes sweep { from { background-position:100% 0; opacity:0 } 48% { opacity:.6 } to { background-position:0 0; opacity:0 } }
+@keyframes depart { to { transform:scale(1.09) } }
 @keyframes exitIntro { from { opacity:1 } to { opacity:0 } }
 @media (prefers-reduced-motion:reduce) {
-  .intro,.intro *,.intro *::after { animation:none!important }
+  .intro,.intro::before,.intro *,.intro *::after { animation:none!important }
   .replay { display:none }
 }
-@media (max-aspect-ratio:1/1) { .intro { --unit:min(190vw,150vh) } }
+@media (max-height:440px) { .skip { bottom:12px; right:16px } }
 @media (max-width:920px) {
   .feature { grid-template-columns:1fr 1fr }
   .cta { gap:10px; padding-inline:14px }

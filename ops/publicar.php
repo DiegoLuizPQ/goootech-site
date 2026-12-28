@@ -6,8 +6,8 @@ umask 077
 export HOME=/home/goootech GIT_TERMINAL_PROMPT=0 GIT_NO_REPLACE_OBJECTS=1
 export GIT_SSH_COMMAND='ssh -o BatchMode=yes -o StrictHostKeyChecking=yes'
 repo=goootech-site
-branch=feature/abertura-fauna-brasileira
-base=4595a08dfa0beaea93e5de5516461e727b26d66c
+branch=feature/abertura-cinematografica
+base=7d6254139ba971fc24c64733a69cca768ed239e0
 root=$HOME/web/goootech.net/public_html
 domain=goootech.net
 target=${1:?Informe o commit aprovado}
@@ -71,7 +71,8 @@ git show "$target:index.php" > "$stage/index.php"
 php8.3 -l "$stage/index.php"
 grep -Fq 'class="intro"' "$stage/index.php"
 grep -Fq 'Rever abertura' "$stage/index.php"
-grep -Fq 'app.js?v=2.1.0' "$stage/index.php"
+grep -Fq 'app.js?v=2.2.0' "$stage/index.php"
+grep -Fq 'class="wordmark"' "$stage/index.php"
 animals=(arara-azul boto-cor-de-rosa capivara jacare-do-pantanal lobo-guara mico-leao-dourado onca-pintada tamandua-bandeira tatu-bola tucano)
 marks=()
 for animal in "${animals[@]}"; do
@@ -94,7 +95,7 @@ grep -Fq 'https://casaplanejada.goootech.net/' "$stage/body"
 grep -Fq 'https://quati.goootech.net/entrar' "$stage/body"
 for asset in css/styles.css js/app.js js/goootech-themes.js casa.webp logo.svg "${marks[@]}"; do
     case "$asset" in
-        *.css|*.js) https "/assets/$asset?v=2.1.0" ;;
+        *.css|*.js) https "/assets/$asset?v=2.2.0" ;;
         *) https "/assets/$asset" ;;
     esac
     cmp "$stage/body" "assets/$asset"

@@ -1,5 +1,5 @@
 <?php http_response_code(404); exit; __halt_compiler();
-# goootech-site 2.3.1 | Ativar a main já aprovada e encerrar branches.
+# goootech-site 2.3.1 | Concluir o ciclo do README aprovado.
 # Padrão Muse: um comando SSH sem upload, com continuações curtas. O lançador busca o commit imutável, confere
 # o SHA-256 deste arquivo inteiro e executa o Bash da linha 2 em systemd-run
 # como goootech. Não executar via PHP. Verificar o journal e o retorno.
@@ -9,11 +9,9 @@ export HOME=/home/goootech LC_ALL=C GIT_TERMINAL_PROMPT=0 GIT_NO_REPLACE_OBJECTS
 export GIT_SSH_COMMAND='ssh -o BatchMode=yes -o StrictHostKeyChecking=yes'
 root=$HOME/web/goootech.net/public_html
 domain=goootech.net
-base=bb56d71f1c56f65d2f220ddee98a16914412e632
-approved=59cc6d6491fba7e95b5987f8a11960046857cfad
-feature=feature/menu-quati-compartilhado
-retired=feature/conta-quati-no-topo
-legacy=fa23bc2b7fc5a4e3179d7ae7f9418546ac4aeaef
+base=790311b74e08de7b14e8403d51878fc02a75b6ff
+approved=7ff5633d8195ce1b58c51c9f00a6a599f0c609ea
+feature=docs/readme-portfolio
 target=$1
 main=refs/heads/main
 tracking=refs/remotes/origin/main
@@ -77,13 +75,16 @@ initial=$(git branch --show-current)
 echo "HEAD_INICIAL=$old | BRANCH_INICIAL=${initial:-detached}"
 case "$initial" in main|"$feature"|"") ;; *) fail "Branch inesperada" ;; esac
 [[ $old == "$approved" || $old == "$target" ]] || fail "HEAD fora da publicacao aprovada"
-dir=$(mktemp -d "$HOME/.muse-goootech-231.XXXXXXXX")
+dir=$(mktemp -d "$HOME/.muse-g-docs-main.XXXXXXXX")
 echo "INVENTARIO=$dir"
-trap 'rm -f -- "$dir/body" "$dir/h" "$dir/response"' EXIT
+trap 'rm -f -- "$dir/response" "$dir/body" "$dir/h" "$dir/answer" "$dir/headers"' EXIT
 [[ $(git rev-list --parents -1 "$target") == "$target $approved" ]] || fail "Pai da main"
 [[ $(git rev-list --parents -1 "$approved") == "$approved $base" ]] || fail "Base publicada"
 [[ $(git diff --no-renames --name-status "$approved" "$target") == $'M\tops/main.php' ]] || fail "Mudanca fora do script"
 git diff --check "$approved" "$target"
+[[ $(git ls-tree "$target" ops/main.php) == "100644 blob "* ]] || fail "Modo do script"
+git merge-base --is-ancestor "$approved" "$target" || fail "README fora da main"
+echo "README INTEGRADO | $approved"
 [[ $(git symbolic-ref -q "$main" || :) == "" ]] || fail "Main simbolica"
 heads(){ git for-each-ref --format='%(objectname) %(refname) %(symref)' refs/heads/; }
 remote(){ git ls-remote --heads origin | sort -k2; }
@@ -93,24 +94,11 @@ echo "GITHUB ANTES"
 remote | tee "$dir/remotas"
 only="$target"$'\t'"$main"
 grep -Fxq "$only" "$dir/remotas" || fail "Main remota divergente"
-# O primeiro desenho foi substituído. Nunca incorporá-lo à main.
-allowed(){
-    case "$1" in
-        "$feature") [[ $2 == "$approved" ]] || fail "Menu divergente: $2" ;;
-        "$retired") [[ $2 == "$legacy" ]] || fail "Tentativa 2.3.0 divergente: $2" ;;
-        *) fail "Branch inesperada preservada: $1 $2" ;;
-    esac
-}
-leases=()
-drop=()
-archive_ref=''
-fetch_legacy=0
+delete_remote=0
 while read -r oid ref; do
     [[ $ref != "$main" ]] || continue
-    allowed "${ref#refs/heads/}" "$oid"
-    if [[ $ref == "refs/heads/$retired" ]]; then fetch_legacy=1; fi
-    leases+=("--force-with-lease=$ref:$oid")
-    drop+=(":$ref")
+    [[ $ref == "refs/heads/$feature" && $oid == "$approved" ]] || fail "Ref remota preservada: $ref $oid"
+    delete_remote=1
 done < "$dir/remotas"
 prior=''
 while read -r oid ref sym; do
@@ -118,10 +106,10 @@ while read -r oid ref sym; do
     case "$ref" in
         "$main") [[ $oid == "$base" || $oid == "$approved" || $oid == "$target" ]] || fail "Main local divergente"
                  prior=$oid ;;
-        *)
-            allowed "${ref#refs/heads/}" "$oid"
-            if [[ $oid == "$legacy" ]]; then archive_ref=$ref; fi
+        "refs/heads/$feature")
+            [[ $oid == "$approved" ]] || fail "Commit local divergente: $ref $oid"
             echo "delete $ref $oid" >> "$dir/excluir" ;;
+        *) fail "Branch local preservada: $ref $oid" ;;
     esac
 done < "$dir/locais"
 git for-each-ref --format='%(objectname) %(refname) %(symref)' refs/remotes/origin/ > "$dir/tracking"
@@ -129,31 +117,24 @@ while read -r oid ref sym; do
     case "$ref" in
         refs/remotes/origin/HEAD) [[ $sym == "$tracking" ]] || fail "origin/HEAD divergente" ;;
         "$tracking") [[ -z $sym && ( $oid == "$base" || $oid == "$approved" || $oid == "$target" ) ]] || fail "origin/main divergente" ;;
-        *)
-            [[ -z $sym ]] || fail "Rastreamento simbolico inesperado"
-            allowed "${ref#refs/remotes/origin/}" "$oid"
-            if [[ $oid == "$legacy" ]]; then archive_ref=$ref; fi ;;
+        "refs/remotes/origin/$feature")
+            [[ -z $sym && $oid == "$approved" ]] || fail "Rastreamento preservado: $ref $oid" ;;
+        *) fail "Rastreamento inesperado: $ref" ;;
     esac
 done < "$dir/tracking"
 worktrees antes
 git fetch --no-auto-maintenance --no-tags --no-prune --no-recurse-submodules origin "$main:$tracking"
 [[ $(git rev-parse "$tracking") == "$target" ]] || fail "Fetch divergente"
-if ((fetch_legacy)); then
-    archive_ref=refs/remotes/origin/$retired
-    git fetch --no-auto-maintenance --no-tags --no-prune --no-recurse-submodules origin "refs/heads/$retired:$archive_ref"
-fi
-if [[ -n $archive_ref ]]; then
-    [[ $(git rev-parse "$archive_ref") == "$legacy" ]] || fail "Referencia 2.3.0 mudou"
-    [[ $(git rev-list --parents -1 "$legacy") == "$legacy $base" ]] || fail "Base da 2.3.0"
-    bundle=$dir/versao-2.3.0.bundle
-    git bundle create "$bundle" "$archive_ref" "^$base"
-    git bundle verify "$bundle" > "$dir/bundle-check"
-    [[ $(git bundle list-heads "$bundle") == "$legacy $archive_ref" ]] || fail "Copia da 2.3.0"
-    echo "BACKUP PRIVADO | $bundle | base $base"
-fi
 site=$root
 private=$HOME/web/goootech.net/private/portal
 verify_runtime(){
+    sha256sum -c - <<'HASHES'
+6818353734a011ed068d9e557c8ce625e25b4043ace27a704794bb1c963fbc2e  README.md
+d9a27fa29c448457f92457634d5b927360792d4559c867700095eb3443a51bb8  ops/readme.php
+5e73b49f6487a04c40a60fb572bd81190477080444ab7476dec47be03d1691e4  docs/abertura.jpg
+e4c3911062a9dc9b66b4b8cebc0b92bae82ab5dda699816ea971fce3117e9f40  docs/vitrine.jpg
+874ae542bae0d18b7e7417284265f3491f8f667f34eaf123cfc0e9ff573d51ac  docs/ESTRUTURA_DO_PROJETO.md
+HASHES
     [[ $(realpath "$private") == "$private" && -d $private/sessions && -f $private/config.json ]] || fail "Instalacao privada"
     [[ $(stat -c %a "$private/config.json") == 600 && ! -L $private/config.json && -f $private/vendor/autoload.php ]] || fail "Configuracao privada"
     echo "66d2494199f8f8e3ea8693599046e0ff0a991fce749475401b19cfdde1d99331  ops/publicar.php" | sha256sum -c -
@@ -244,7 +225,7 @@ if [[ $initial == main ]]; then
 else
     if [[ -n $prior ]]; then
         git merge-base --is-ancestor "$prior" "$target" || fail "Historico divergente"
-        git update-ref --no-deref -m 'goootech-site 2.3.1 main' "$main" "$target" "$prior"
+        git update-ref --no-deref -m 'goootech-site README main' "$main" "$target" "$prior"
     else
         git branch main "$target"
     fi
@@ -266,9 +247,12 @@ grep -v ' refs/heads/main ' "$dir/ativos" > "$dir/outros" || [[ $? == 1 ]]
 grep -v ' refs/heads/main ' "$dir/locais" > "$dir/esperados" || [[ $? == 1 ]]
 cmp "$dir/outros" "$dir/esperados" || fail "Branches locais mudaram"
 check
-if ((${#drop[@]})); then
-    git push --atomic --no-follow-tags "${leases[@]}" origin "${drop[@]}" || fail "Limpeza remota recusada"
-    for spec in "${drop[@]}"; do echo "REMOVIDA NO GITHUB | ${spec#:refs/heads/}"; done
+git merge-base --is-ancestor "$approved" refs/heads/main || fail "Branch nao integrada"
+[[ $(git ls-remote --exit-code origin "$main") == "$only" ]] || fail "Main remota mudou"
+if ((delete_remote)); then
+    ref=refs/heads/$feature
+    git -c remote.origin.mirror=false push --atomic --no-follow-tags "--force-with-lease=$ref:$approved" origin ":$ref" || fail "Limpeza remota recusada"
+    echo "REMOVIDA NO GITHUB | $feature | $approved"
 fi
 echo "GITHUB DEPOIS"
 remote | tee "$dir/final"
@@ -280,15 +264,11 @@ if [[ -s $dir/excluir ]]; then
     sed 's/^delete /REMOVIDA LOCAL | /' "$dir/excluir"
 fi
 git remote set-head origin main
-for branch in "$feature" "$retired"; do
-    ref=refs/remotes/origin/$branch
-    if git show-ref --verify --quiet "$ref"; then
-        oid=$(git rev-parse "$ref")
-        allowed "$branch" "$oid"
-        [[ $(git for-each-ref --format='%(objectname):%(symref)' "$ref") == "$oid:" ]] || fail "Rastreamento divergente"
-        git update-ref --no-deref -d "$ref" "$oid"
-    fi
-done
+ref=refs/remotes/origin/$feature
+if git show-ref --verify --quiet "$ref"; then
+    [[ $(git for-each-ref --format='%(objectname):%(symref)' "$ref") == "$approved:" ]] || fail "Rastreamento divergente"
+    git update-ref --no-deref -d "$ref" "$approved"
+fi
 git for-each-ref --format='%(refname)' refs/remotes/origin/ | sort > "$dir/rastreamento-final"
 printf '%s\n' refs/remotes/origin/HEAD "$tracking" | cmp -s - "$dir/rastreamento-final" || fail "Rastreamento"
 [[ $(git symbolic-ref refs/remotes/origin/HEAD) == "$tracking" ]] || fail "origin/HEAD"
